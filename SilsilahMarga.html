@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+
+<style>
+
+/* tema silsilah: Turquoise */;
+ul, #myUL {
+list-style-type: none;
+}
+#myUL {
+margin: 0;
+padding: 0;
+}
+.sildata{
+display:none;
+}
+#mysilsilah{
+background: #ffffff;
+padding: 10px;
+overflow: auto;
+max-height:100%px;
+white-space: nowrap;
+    line-height: 1.2em;
+/*script tambahan khusus untuk IE */
+scrollbar-face-color: #CE7E00;
+scrollbar-shadow-color: #FFFFFF;
+scrollbar-highlight-color: #6F4709;
+scrollbar-3dlight-color: #11111;
+scrollbar-darkshadow-color: #6F4709;
+scrollbar-track-color: #FFE8C1;
+scrollbar-arrow-color: #6F4709;
+border: solid 1px ;
+}
+}
+.caret {
+cursor: pointer;
+cursor:hand;
+-webkit-user-select: none; /* Safari 3.1+ */
+-moz-user-select: none; /* Firefox 2+ */
+-ms-user-select: none; /* IE 10+ */
+user-select: none;
+}
+.caret::after {
+    content: "";
+    color: #599bb3;
+    font-weight: bold;
+    line-height: 5px;
+    display: inline-block;
+    margin-right: 6px;
+    margin-left: -27px;
+    margin-bottom: 0;
+    padding: 5px;
+    width: 25px;
+    height: 25px;
+    border-radius: 0 0 20px 20px;
+    position: absolute;
+    top: 4px;
+    z-index: 1;
+    cursor: pointer;
+    cursor: hand;
+    background: url("SilsilahMarga_files/plus.png") no-repeat;
+}
+.caret-down::after {
+background:url("SilsilahMarga_files/minus.png") no-repeat;
+}
+
+
+/*Tambahan */
+.addpic {
+cursor: pointer;
+cursor:hand;
+-webkit-user-select: none; /* Safari 3.1+ */
+-moz-user-select: none; /* Firefox 2+ */
+-ms-user-select: none; /* IE 10+ */
+user-select: none;
+}
+.addpic::after {
+    content: "";
+    color: #599bb3;
+    font-weight: bold;
+    line-height: 5px;
+    display: inline-block;
+    margin-left: 10px;
+    margin-bottom: 0;
+    padding: 5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 0 0 20px 20px;
+    position: absolute;
+    top: 0px;
+    z-index: 1;
+    cursor: pointer;
+    cursor: hand;
+    background: url("SilsilahMarga_files/image.png") no-repeat;
+    background-size: 70%;
+}
+.prpic {
+cursor: pointer;
+cursor:hand;
+-webkit-user-select: none; /* Safari 3.1+ */
+-moz-user-select: none; /* Firefox 2+ */
+-ms-user-select: none; /* IE 10+ */
+user-select: none;
+}
+.prpic::before {
+    content: "";
+    color: #599bb3;
+    font-weight: bold;
+    line-height: 5px;
+    display: inline-block;
+    margin-left: -30px;
+    margin-bottom: 0;
+    padding: 5px;
+    width: 25px;
+    height: 25px;
+    border-radius: 0 0 20px 20px;
+    position: absolute;
+    top: -6px;
+    z-index: 1;
+    cursor: pointer;
+    cursor: hand;
+
+}
+.gman::before {
+    background: url("SilsilahMarga_files/man.png") no-repeat;
+}
+
+.gwoman::before {
+    background: url("SilsilahMarga_files/woman.png") no-repeat;
+}
+
+/*batas tambahan */
+
+
+
+.nested {
+display: none;
+}
+.SilAktif {
+display: block;
+}
+.tree ul {
+    margin-left: 0px;
+    padding-inline-start: 15px;
+
+}
+.tree li {
+list-style-type: none;
+margin:20px;
+position: relative;
+}
+.tree li::before {
+content: "";
+position: absolute;
+top:-15px;
+left:-20px;
+border-left: 1px ridge #000000;
+border-bottom:1px ridge #000000;
+border-radius:0 0 0 0px;
+width:18px;
+height:27px;
+}
+.tree li::after {
+position:absolute;
+content:"";
+top:12px;
+left:-20px;
+border-left: 1px ridge #000000;
+border-top:1px ridge #000000;
+padding:5px;
+border-radius:0px 0 0 0;
+width:8px;
+height:100%;
+}
+.tree li:last-child::after  {
+display:none;
+}
+.tree li:last-child:before{
+border-radius: 0 0 0 5px;
+}
+ul.tree>li:first-child::before {
+display:none;
+}
+ul.tree>li:first-child::after {
+border-radius:5px 0 0 0;
+}
+.tree li a {
+border-radius: 5px;
+padding:5px 10px 5px 30px;
+text-decoration:none;
+font-family: 'Roboto', sans-serif;
+background-color:#ffffff;
+color:#000000;
+font-size:14px;
+font-weight:normal;
+
+
+}
+.tree li a:hover, .tree li a:hover+ul li a,
+.tree li a:focus, .tree li a:focus+ul li a {
+background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #408c99), color-stop(1, #599bb3));
+background:-moz-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-webkit-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-o-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-ms-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:linear-gradient(to bottom, #408c99 5%, #599bb3 100%);
+filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#408c99', endColorstr='#599bb3',GradientType=0);
+background-color:#408c99;
+}
+.tree li a:hover+ul li::after, .tree li a:focus+ul li::after,
+.tree li a:hover+ul li::before, .tree li a:focus+ul li::before
+.tree li a:hover+ul::before, .tree li a:focus+ul::before
+.tree li a:hover+ul ul::before, .tree li a:focus+ul ul::before{
+border-color:  #000; /*connector color on hover*/
+}
+/* The Modal (background) */
+.modal {
+display: none; /* Hidden by default */
+position: fixed; /* Stay in place */
+z-index: 2; /* Sit on top */
+padding-top: 50px; /* Location of the box */
+left: 0;
+top: 0;
+width: 100%; /* Full width */
+height: 100%; /* Full height */
+overflow: auto; /* Enable scroll if needed */
+background-color: rgb(0,0,0); /* Fallback color */
+background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+}
+.modal img{
+max-height: 50%;
+width : auto;
+}
+/* Modal Content (image) */
+.modal-content {
+margin: auto;
+display: block;
+width: 80%;
+max-width: 700px;
+}
+/* Caption of Modal Image */
+#caption {
+margin: auto;
+display: block;
+width: 80%;
+max-width: 700px;
+text-align: center;
+color: #ccc;
+padding: 10px 0;
+max-height: 30%;
+overflow: auto;
+}
+/* add header */
+.silheader{
+margin-bottom: 20px;
+padding:10px 0px 10px 0px;
+}
+.Silcol-container1 {
+display: inline-flex;
+width: 100%;
+color : #375e65;
+}
+.Silcol1 {
+display: table-cell;
+padding: 16px;
+width:70%;
+border: 5px outset #599bb3;
+background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #408c99), color-stop(1, #599bb3));
+background:-moz-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-webkit-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-o-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:-ms-linear-gradient(top, #408c99 5%, #599bb3 100%);
+background:linear-gradient(to bottom, #408c99 5%, #599bb3 100%);
+filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#408c99', endColorstr='#599bb3',GradientType=0);
+background-color:#408c99;
+}
+.Silcol1 h2{
+color:#ebefef;
+}
+.Silcol1 p{
+color:#ebefef;
+}
+.Silcol2 {
+display: table-cell;
+padding: 16px;
+width:30%;
+}
+.silavatar {
+vertical-align: middle;
+width: 150px!important;
+height: 150px!important;
+border-radius: 50%;
+}
+@media only screen and (max-width: 768px){
+.Silcol-container1 {
+display: block;
+width: 100%;
+color : #375e65;
+}
+.col-container1 {
+display: block;
+width: 100%;
+}
+.Silcol1 {
+display: block;
+padding: 10px;
+width:95%;
+margin: auto;
+}
+.Silcol2-content{
+margin-top: 20px;
+}
+.Silcol2 {
+display: block;
+padding: 0px;
+width:100%;
+}
+}
+/* Add Animation */
+.modal-content, #caption {
+-webkit-animation-name: zoom;
+-webkit-animation-duration: 0.6s;
+animation-name: zoom;
+animation-duration: 0.6s;
+}
+@-webkit-keyframes zoom {
+from {-webkit-transform:scale(0)}
+to {-webkit-transform:scale(1)}
+}
+@keyframes zoom {
+from {transform:scale(0)}
+to {transform:scale(1)}
+}
+/* The Close Button */
+.close2 {
+position: absolute;
+top: 50px;
+right: 35px;
+color: #f1f1f1;
+font-size: 40px;
+font-weight: bold;
+transition: 0.3s;
+}
+.close2:hover,
+.close2:focus {
+color: #bbb;
+text-decoration: none;
+cursor: pointer;
+}
+.opengal {
+  position: absolute;
+  top: 100px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.opengal:hover,
+.opengal:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 100% Image Width on Smaller Screens */
+@media only screen and (max-width: 700px){
+.modal-content {
+width: 100%;
+}
+}
+
+
+.tree li::after{
+    top: 12px;
+    left: -20px;}
+
+</style>
+
+<div class="silheader">
+		<div class="Silcol-container1">
+		  <div class="Silcol1" style="border-radius: 10px">
+		    <h2>SILSILAH MARGA</h2>
+		  	<div style=" text-align: justify;">
+		    <p>-</p>
+			</div>
+		  </div>
+		  <div class="Silcol2" style="text-align: center">
+		  	<div class="Silcol2-content">  
+		    <img src="FOTOPENYUSUN" alt="Avatar" class="silavatar">
+		    <p style="text-align: center;">oleh : <br> <strong>-</strong></p>
+			</div>
+		  </div>
+		</div>
+</div>
+<!-- KodeIMG -->
+<div class="sildata" id="sildefpic" >SilsilahMarga_files\no_image.jpg </div>
+<div class="sildata" id="MST">TOSEPU| - |-|50|1|#</div>
+<div class="sildata" id="MBI2603280001">MBILALA|  |-|2|2|</div>
+<div class="sildata" id="PER2603280001">PERODI|  |-|-|2|</div>
+<div class="sildata" id="MEN2603280001">MENGGO|  |-|-|2|</div>
+<div class="sildata" id="SAO2603280001">SAOPA|  |-|-|2|</div>
+<div class="sildata" id="TIE2603280001">TIE-TIE|  |-|-|2|</div>
+<div class="sildata" id="WEN2603280001">WENE|  |-|-|2|</div>
+<div class="sildata" id="WEL2603280001">WELIASA|  |-|38|2|</div>
+<div class="sildata" id="PON2603280001">PONGGIARI|  |-|-|2|</div>
+<div class="sildata" id="BAN2603280001">BANDA|  |-|-|2|</div>
+<div class="sildata" id="LAH2603280001">LAHUMEO|  |-|-|2|</div>
+<div class="sildata" id="RAH2603280001">RAHAMA|  |-|18|3|</div>
+<div class="sildata" id="BOI2603280001">BOSIA|  |-|-|3|</div>
+<div class="sildata" id="POT2603280001">POTENDE|  |-|-|3|</div>
+<div class="sildata" id="HAN2603280001">HANNA|  |-|-|3|</div>
+<div class="sildata" id="AMI2603280001">AMI|  |-|-|3|</div>
+<div class="sildata" id="DUH2603280001">DUHURIA|  |-|-|3|</div>
+<div class="sildata" id="ANG2603280001">ANGGUNA|  |-|-|3|</div>
+<div class="sildata" id="LAS2603280001">LASOSORI|  |-|-|3|</div>
+<div class="sildata" id="WUA2603280001">WUA|  |-|7|3|</div>
+<div class="sildata" id="SEN2603280001">SENE|  |-|-|3|</div>
+<div class="sildata" id="REG2603280001">REGA|  |-|-|3|</div>
+<div class="sildata" id="LAM2603280001">LAMAHANI|  |-|-|3|</div>
+<div class="sildata" id="KAY2603280001">KAYADI|  |-|-|3|</div>
+<div class="sildata" id="LAB2603280001">LABASIRO|  |-|-|3|</div>
+<div class="sildata" id="HAR2603280001">HARLI|  |-|-|3|</div>
+<div class="sildata" id="SIT2603280001">SITI (ALM)|  |-|-|4|</div>
+<div class="sildata" id="DIA2603280001">DIA|  |-|12|4|</div>
+<div class="sildata" id="SUH2603280001">SUHORA|  |-|4|4|</div>
+<div class="sildata" id="LAS2603280002">LASIM|  |-|5|4|</div>
+<div class="sildata" id="SUR2603280001">SURIYANTI|  |-|-|5|</div>
+<div class="sildata" id="HJ.2603280001">HJ. HASLINA|  |-|-|5|</div>
+<div class="sildata" id="RID2603280001">RIDWAN LASIM, S.SI., MM|  |-|-|5|</div>
+<div class="sildata" id="BUD2603280001">BUDIMAN|  |-|-|5|</div>
+<div class="sildata" id="Ind2603280002">Indrianingsih, A.Md|  |-|-|5|</div>
+<div class="sildata" id="MAR2603280001">MARIATI|  |-|-|5|</div>
+<div class="sildata" id="ROS2603280001">ROS|  |-|-|5|</div>
+<div class="sildata" id="SUA2603280001">SUARNI|  |-|-|5|</div>
+<div class="sildata" id="Irm2603280001">Irmayanti, S.Pd|  |-|-|5|</div>
+<div class="sildata" id="MUH2603280002">MUH. IRFAN LASIM|  |-|-|5|</div>
+<div class="sildata" id="ABO2603280001">ABO|  |-|-|5|</div>
+<div class="sildata" id="UDI2603280001">UDIN|  |-|-|5|</div>
+<div class="sildata" id="RIT2603280001">RITA|  |-|-|5|</div>
+<div class="sildata" id="INT2603280001">INTAN SHRY RAMDANI|  |-|-|5|</div>
+<div class="sildata" id="MUH2603280001">MUH. RUDI|  |-|-|5|</div>
+<div class="sildata" id="IND2603280001">INDRAYANTO|  |-|-|5|</div>
+<div class="sildata" id="ARM2603280001">ARMILUN|  |-|-|5|</div>
+<div class="sildata" id="RUS2603280001">RUSLI|  |-|-|5|</div>
+<div class="sildata" id="LEN2603280001">LENI|  |-|-|5|</div>
+<div class="sildata" id="TIN2603280001">TINI|  |-|-|5|</div>
+<div class="sildata" id="OBI2603280001">OBI|  |-|-|5|</div>
+<div class="mysilsilah" id="mysilsilah">
+<ul class="tree" id="myUL">
+<!-- IsiSilsilah -->
+
+
+<li><a href="javascript:ekos('MST')"><span class="gman prpic"></span>TOSEPU</a><ul class="nested SilAktif"> <li><span class="caret caret-down"></span> <a href="javascript:ekos('MBI2603280001')"><span class="gman prpic"></span>MBILALA</a><ul class="nested SilAktif"> <li><a href="javascript:ekos('BOI2603280001')"><span class="gman prpic"></span>BOSIA</a></li>
+ <li><a href="javascript:ekos('POT2603280001')"><span class="gman prpic"></span>POTENDE</a></li>
+    </ul></li> <li><a href="javascript:ekos('PER2603280001')"><span class="gman prpic"></span>PERODI</a></li>
+ <li><a href="javascript:ekos('MEN2603280001')"><span class="gman prpic"></span>MENGGO</a></li>
+ <li><a href="javascript:ekos('SAO2603280001')"><span class="gman prpic"></span>SAOPA</a></li>
+ <li><a href="javascript:ekos('TIE2603280001')"><span class="gwoman prpic"></span>TIE-TIE</a></li>
+ <li><a href="javascript:ekos('WEN2603280001')"><span class="gwoman prpic"></span>WENE</a></li>
+ <li><span class="caret caret-down"></span> <a href="javascript:ekos('WEL2603280001')"><span class="gwoman prpic"></span>WELIASA</a><ul class="nested SilAktif"> <li><span class="caret caret-down"></span> <a href="javascript:ekos('RAH2603280001')"><span class="gman prpic"></span>RAHAMA</a><ul class="nested SilAktif"> <li><span class="caret caret-down"></span> <a href="javascript:ekos('DIA2603280001')"><span class="gwoman prpic"></span>DIA</a><ul class="nested SilAktif"> <li><a href="javascript:ekos('SUR2603280001')"><span class="gwoman prpic"></span>SURIYANTI</a></li>
+ <li><a href="javascript:ekos('BUD2603280001')"><span class="gman prpic"></span>BUDIMAN</a></li>
+ <li><a href="javascript:ekos('SUA2603280001')"><span class="gwoman prpic"></span>SUARNI</a></li>
+ <li><a href="javascript:ekos('UDI2603280001')"><span class="gman prpic"></span>UDIN</a></li>
+ <li><a href="javascript:ekos('RIT2603280001')"><span class="gwoman prpic"></span>RITA</a></li>
+ <li><a href="javascript:ekos('MUH2603280001')"><span class="gman prpic"></span>MUH. RUDI</a></li>
+ <li><a href="javascript:ekos('IND2603280001')"><span class="gman prpic"></span>INDRAYANTO</a></li>
+ <li><a href="javascript:ekos('ARM2603280001')"><span class="gman prpic"></span>ARMILUN</a></li>
+ <li><a href="javascript:ekos('RUS2603280001')"><span class="gman prpic"></span>RUSLI</a></li>
+ <li><a href="javascript:ekos('LEN2603280001')"><span class="gwoman prpic"></span>LENI</a></li>
+ <li><a href="javascript:ekos('TIN2603280001')"><span class="gwoman prpic"></span>TINI</a></li>
+ <li><a href="javascript:ekos('OBI2603280001')"><span class="gman prpic"></span>OBI</a></li>
+              </ul></li> <li><span class="caret caret-down"></span> <a href="javascript:ekos('SUH2603280001')"><span class="gwoman prpic"></span>SUHORA</a><ul class="nested SilAktif"> <li><a href="javascript:ekos('HJ.2603280001')"><span class="gwoman prpic"></span>HJ. HASLINA</a></li>
+ <li><a href="javascript:ekos('MAR2603280001')"><span class="gwoman prpic"></span>MARIATI</a></li>
+ <li><a href="javascript:ekos('ROS2603280001')"><span class="gwoman prpic"></span>ROS</a></li>
+ <li><a href="javascript:ekos('ABO2603280001')"><span class="gwoman prpic"></span>ABO</a></li>
+      </ul></li>    </ul></li> <li><a href="javascript:ekos('HAN2603280001')"><span class="gwoman prpic"></span>HANNA</a></li>
+ <li><a href="javascript:ekos('AMI2603280001')"><span class="gwoman prpic"></span>AMI</a></li>
+ <li><a href="javascript:ekos('DUH2603280001')"><span class="gman prpic"></span>DUHURIA</a></li>
+ <li><a href="javascript:ekos('ANG2603280001')"><span class="gwoman prpic"></span>ANGGUNA</a></li>
+ <li><a href="javascript:ekos('LAS2603280001')"><span class="gman prpic"></span>LASOSORI</a></li>
+ <li><span class="caret caret-down"></span> <a href="javascript:ekos('WUA2603280001')"><span class="gman prpic"></span>WUA</a><ul class="nested SilAktif"> <li><a href="javascript:ekos('SIT2603280001')"><span class="gwoman prpic"></span>SITI (ALM)</a></li>
+ <li><span class="caret caret-down"></span> <a href="javascript:ekos('LAS2603280002')"><span class="gman prpic"></span>LASIM</a><ul class="nested SilAktif"> <li><a href="javascript:ekos('RID2603280001')"><span class="gman prpic"></span>RIDWAN LASIM, S.SI., MM</a></li>
+ <li><a href="javascript:ekos('Ind2603280002')"><span class="gwoman prpic"></span>Indrianingsih, A.Md</a></li>
+ <li><a href="javascript:ekos('Irm2603280001')"><span class="gwoman prpic"></span>Irmayanti, S.Pd</a></li>
+ <li><a href="javascript:ekos('MUH2603280002')"><span class="gman prpic"></span>MUH. IRFAN LASIM</a></li>
+ <li><a href="javascript:ekos('INT2603280001')"><span class="gwoman prpic"></span>INTAN SHRY RAMDANI</a></li>
+       </ul></li>    </ul></li> <li><a href="javascript:ekos('SEN2603280001')"><span class="gman prpic"></span>SENE</a></li>
+ <li><a href="javascript:ekos('REG2603280001')"><span class="gwoman prpic"></span>REGA</a></li>
+ <li><a href="javascript:ekos('LAM2603280001')"><span class="gman prpic"></span>LAMAHANI</a></li>
+ <li><a href="javascript:ekos('KAY2603280001')"><span class="gman prpic"></span>KAYADI</a></li>
+ <li><a href="javascript:ekos('LAB2603280001')"><span class="gman prpic"></span>LABASIRO</a></li>
+ <li><a href="javascript:ekos('HAR2603280001')"><span class="gman prpic"></span>HARLI</a></li>
+               </ul></li> <li><a href="javascript:ekos('PON2603280001')"><span class="gman prpic"></span>PONGGIARI</a></li>
+ <li><a href="javascript:ekos('BAN2603280001')"><span class="gman prpic"></span>BANDA</a></li>
+ <li><a href="javascript:ekos('LAH2603280001')"><span class="gman prpic"></span>LAHUMEO</a></li>
+            </ul></li>
+
+</ul>
+</div>
+
+<p style="color: #599bb3">Klik tanda panah untuk melihat generasi di bawahnya</p>
+<div id="myModal" class="modal" style="z-order:1;">
+  <span onclick="javascript:tutup()" class="close2">&times;</span>
+  <span onclick="javascript:silgallery()" class="opengal" id="opengal" title="Open Profil">&boxplus;</span>
+  <img class="modal-content" id="img01">
+  <div id="caption"></div>
+</div>
+
+
+<script type='text/javascript'>
+var addrgallery = "#"
+var toggler = document.getElementsByClassName("caret");
+var i;
+for (i = 0; i < toggler.length; i++) {
+  toggler[i].addEventListener("click", function() {
+    this.parentElement.querySelector(".nested").classList.toggle("SilAktif");
+    this.classList.toggle("caret-down");
+  });
+}
+
+function ekos(kodeperson) {
+var userInput = document.getElementById(kodeperson).innerHTML;
+var picdefault = document.getElementById('sildefpic').innerHTML;
+var array_kata = userInput.split("|");
+var nama = array_kata[0];
+var ket = array_kata[1];
+var foto = array_kata[2];
+var JmlKetu = array_kata[3];
+var Gen = array_kata[4];
+var gal = array_kata[5];
+addrgallery = gal;
+var modal = document.getElementById("myModal");
+var modalImg = document.getElementById("img01");
+var captionText = document.getElementById("caption");
+var linkpnya = document.getElementById("opengal");
+
+	if (addrgallery!="#"){
+	  linkpnya.style.display = "";
+		} else {
+	  linkpnya.style.display = "none";
+		}
+    if (foto=="-") {
+      foto = picdefault;
+      }
+  modal.style.display = "block";
+  modalImg.src = foto;
+    captionText.innerHTML = nama + "<br>" + "Generasi ke :  " + Gen + "<br>" + "Jumlah Keturunan :  " + JmlKetu + "<br><br>" + ket;
+  }
+
+function tutup() { 
+var modal = document.getElementById("myModal");
+  modal.style.display = "none";
+}
+
+function silgallery() {
+	  var win = window.open(addrgallery, '_blank');
+	  win.focus();
+}
+
+</script>
+
+</body>
+</html>
